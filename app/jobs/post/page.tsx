@@ -76,7 +76,7 @@ const JobPostPage = () => {
   };
 
   return (
-    <main className="relative w-full min-h-dvh flex flex-col justify-center items-center mx-auto max-w-7xl px-4 sm:px-6">
+    <main className="relative w-full min-h-dvh flex flex-col justify-center items-center mx-auto max-w-7xl px-4 sm:px-6 py-8 mt-8">
       <Link
         href="/dashboard"
         className="absolute top-4 left-4 p-2 rounded-xl hover hover:bg-gray-100 text-sm flex items-center justify-center gap-2"

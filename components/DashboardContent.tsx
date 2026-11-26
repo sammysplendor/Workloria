@@ -101,7 +101,7 @@ const DashboardContent = async () => {
             </div>
 
             <Link
-              href="/dashboard/jobs"
+              href="/jobs"
               className="hidden items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50 sm:flex"
             >
               View all
@@ -180,7 +180,7 @@ const DashboardContent = async () => {
 
             <div className="mt-4 flex justify-center sm:hidden">
               <Link
-                href="/dashboard/jobs"
+                href="/jobs"
                 className="flex w-full items-center justify-center rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-50"
               >
                 View all jobs

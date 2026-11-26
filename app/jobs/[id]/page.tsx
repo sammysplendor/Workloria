@@ -21,7 +21,7 @@ const JobDetailPage = async ({
   params: Promise<{ id: string }>;
 }) => {
   return (
-    <div className="flex flex-col gap-16">
+    <div className="flex flex-col gap-16 mt-8 py-4">
       <div className="relative">
         <Link
           href="/jobs"

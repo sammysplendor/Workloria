@@ -12,7 +12,7 @@ type JobsPageProps = {
 
 const JobsPage = ({ searchParams }: JobsPageProps) => {
   return (
-    <main className="w-full min-h-dvh px-6 sm:px-10 pt-8 flex flex-col gap-4">
+    <main className="w-full min-h-dvh px-6 sm:px-10 pt-8 flex flex-col gap-4 mt-8">
       <JobSearchForm />
 
       <Suspense
