@@ -67,10 +67,10 @@ const SignInForm = () => {
     }
   };
 
-  const SignInWithGoogle = async () => {
+  const handleGoogleAuth = async () => {
     await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/",
+      callbackURL: "/complete-google-signup",
     });
   };
 
@@ -153,7 +153,7 @@ const SignInForm = () => {
       </div>
 
       <div className="px-6">
-        <Button variant="outline" className="w-full" onClick={SignInWithGoogle}>
+        <Button variant="outline" className="w-full" onClick={handleGoogleAuth}>
           <FcGoogle className="size-6" /> Continue with Google
         </Button>
       </div>

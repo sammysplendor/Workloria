@@ -1,17 +1,19 @@
 import { Suspense } from "react";
-import DashboardContent from "@/components/DashboardContent";
+import { getCurrentUser } from "@/utils/auth-helpers";
+import DashboardContent from "./dashboard-content";
 
-const DashboardPage = async () => {
+const DashboardLoader = async () => {
+  const user = await getCurrentUser();
+  console.log("LOGGED-IN USER:", user);
+
+  return <DashboardContent user={user} />;
+};
+
+const DashboardPage = () => {
   return (
-    <main className="min-h-screen bg-slate-50 pt-8">
-      <Suspense
-        fallback={
-          <p className="text-center text-2xl mt-12">Loading Dashboard...</p>
-        }
-      >
-        <DashboardContent />
-      </Suspense>
-    </main>
+    <Suspense fallback={<p>Loading your dashboard...</p>}>
+      <DashboardLoader />
+    </Suspense>
   );
 };
 

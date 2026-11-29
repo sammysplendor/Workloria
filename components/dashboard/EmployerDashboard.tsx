@@ -23,9 +23,17 @@ import {
   Building2,
 } from "lucide-react";
 import { dashboardStats } from "@/app/actions/dashboard";
+import { getStats } from "@/utils/dashboard-utils/statistics";
 
-const DashboardContent = async () => {
-  const { recentJobs, totalApplications } = await dashboardStats();
+type EmployerDashboardProps = {
+  user: {
+    name: string | null;
+  };
+};
+
+const EmployerDashboard = async ({ user }: EmployerDashboardProps) => {
+  const stats = await getStats();
+  const { recentJobs } = await dashboardStats();
 
   function formatEmploymentType(type: string): import("react").ReactNode {
     return type
@@ -42,7 +50,8 @@ const DashboardContent = async () => {
             Dashboard
           </h1>
           <p className="mt-1 text-sm text-slate-500">
-            Manage your job postings and track applications.
+            Welcome back, {user.name}. Manage your dashboard and track
+            applications.
           </p>
         </div>
 
@@ -57,34 +66,34 @@ const DashboardContent = async () => {
 
       {/* Statistics */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {/* {stats.map((stat) => {
-            const Icon = stat.icon;
+        {stats.map((stat) => {
+          const Icon = stat.icon;
 
-            return (
-              <Card key={stat.title} className="border-slate-200 shadow-sm">
-                <CardContent className="p-5">
-                  <div className="flex items-center justify-between">
-                    <p className="text-sm font-medium text-slate-500">
-                      {stat.title}
-                    </p>
+          return (
+            <Card key={stat.title} className="border-slate-200 shadow-sm">
+              <CardContent className="p-5">
+                <div className="flex items-center justify-between">
+                  <p className="text-sm font-medium text-slate-500">
+                    {stat.title}
+                  </p>
 
-                    <div className="rounded-lg bg-blue-50 p-2">
-                      <Icon className="h-4 w-4 text-blue-600" />
-                    </div>
+                  <div className="rounded-lg bg-blue-50 p-2">
+                    <Icon className="h-4 w-4 text-blue-600" />
                   </div>
+                </div>
 
-                  <div className="mt-4">
-                    <h2 className="text-2xl font-semibold text-slate-900">
-                      {stat.value}
-                    </h2>
-                    <p className="mt-1 text-xs text-slate-500">
-                      {stat.description}
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })} */}
+                <div className="mt-4">
+                  <h2 className="text-2xl font-semibold text-slate-900">
+                    {stat.value}
+                  </h2>
+                  <p className="mt-1 text-xs text-slate-500">
+                    {stat.description}
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          );
+        })}
       </section>
 
       {/* Recent Job Postings */}
@@ -254,4 +263,4 @@ const DashboardContent = async () => {
   );
 };
 
-export default DashboardContent;
+export default EmployerDashboard;

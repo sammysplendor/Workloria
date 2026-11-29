@@ -7,18 +7,29 @@ datasource db {
   provider = "postgresql"
 }
 
+enum AccountType {
+  JOB_SEEKER
+  EMPLOYER
+}
+
 model User {
   id            String        @id @default(uuid())
   name          String?
   email         String        @unique
   emailVerified Boolean       @default(false)
   image         String?
+  role          String        @default("jobSeeker")
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
   applications  Application[]
   jobs          Job[]         @relation("PostedJobs")
   accounts      Account[]
   sessions      Session[]
+  accountType   AccountType?
+
+  banned     Boolean?  @default(false)
+  banReason  String?
+  banExpires DateTime?
 
   @@map("user")
 }
@@ -33,6 +44,8 @@ model Session {
   userAgent String?
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  impersonatedBy String?
 
   @@index([userId])
   @@map("session")
