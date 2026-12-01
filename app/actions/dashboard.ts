@@ -28,6 +28,11 @@ export const dashboardStats = async () => {
     pendingApplications,
     shortlistedApplications,
     totalJobs,
+    totalJobSeekerApplication,
+    jobSeekerRecentApplications,
+    jobSeekerPendingApplications,
+    jobSeekerShortlistedApplications,
+    jobSeekerDeniedApplications,
   ] = await Promise.all([
     prisma.job.findMany({
       where: {
@@ -67,6 +72,35 @@ export const dashboardStats = async () => {
     prisma.job.count({
       where: { postedById: userId },
     }),
+
+    prisma.application.count({
+      where: { userId: userId },
+    }),
+
+    prisma.application.findMany({
+      where: {
+        userId: userId,
+      },
+      orderBy: {
+        appliedAt: "desc",
+      },
+      take: 10,
+      include: {
+        job: true,
+      },
+    }),
+
+    prisma.application.count({
+      where: { userId: userId, status: "PENDING" },
+    }),
+
+    prisma.application.count({
+      where: { userId: userId, status: "SHORTLISTED" },
+    }),
+
+    prisma.application.count({
+      where: { userId: userId, status: "DENIED" },
+    }),
   ]);
 
   return {
@@ -75,5 +109,71 @@ export const dashboardStats = async () => {
     pendingApplications,
     shortlistedApplications,
     totalJobs,
+    totalJobSeekerApplication,
+    jobSeekerRecentApplications,
+    jobSeekerPendingApplications,
+    jobSeekerShortlistedApplications,
+    jobSeekerDeniedApplications,
+  };
+};
+
+export const adminDashboardStats = async () => {
+  // Fetch dashboard information
+  const [
+    totalUsers,
+    totalEmployers,
+    totalJobs,
+    totalApplications,
+    recentUsers,
+    recentJobs,
+  ] = await Promise.all([
+    prisma.user.count(),
+
+    prisma.user.count({
+      where: {
+        role: "employer",
+      },
+    }),
+
+    prisma.job.count(),
+
+    prisma.application.count(),
+
+    prisma.user.findMany({
+      orderBy: {
+        createdAt: "desc",
+      },
+      take: 5,
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        accountType: true,
+        createdAt: true,
+      },
+    }),
+
+    prisma.job.findMany({
+      orderBy: {
+        postedAt: "desc",
+      },
+      take: 5,
+      include: {
+        postedBy: {
+          select: {
+            name: true,
+          },
+        },
+      },
+    }),
+  ]);
+
+  return {
+    totalUsers,
+    totalEmployers,
+    totalJobs,
+    totalApplications,
+    recentUsers,
+    recentJobs,
   };
 };

@@ -23,7 +23,7 @@ import {
   Building2,
 } from "lucide-react";
 import { dashboardStats } from "@/app/actions/dashboard";
-import { getStats } from "@/utils/dashboard-utils/statistics";
+import { getEmployerStats } from "@/utils/dashboard-utils/statistics";
 
 type EmployerDashboardProps = {
   user: {
@@ -32,7 +32,7 @@ type EmployerDashboardProps = {
 };
 
 const EmployerDashboard = async ({ user }: EmployerDashboardProps) => {
-  const stats = await getStats();
+  const stats = await getEmployerStats();
   const { recentJobs } = await dashboardStats();
 
   function formatEmploymentType(type: string): import("react").ReactNode {
@@ -42,7 +42,7 @@ const EmployerDashboard = async ({ user }: EmployerDashboardProps) => {
   }
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8 mt-8">
       {/* Page Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
@@ -50,8 +50,8 @@ const EmployerDashboard = async ({ user }: EmployerDashboardProps) => {
             Dashboard
           </h1>
           <p className="mt-1 text-sm text-slate-500">
-            Welcome back, {user.name}. Manage your dashboard and track
-            applications.
+            Welcome back, {user.name}. Manage your dashboard to post jobs and
+            track applications.
           </p>
         </div>
 
