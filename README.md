@@ -20,7 +20,7 @@ Workloria is a job board platform where job seekers can explore job opportunitie
 ![Zod](https://img.shields.io/badge/Zod-3E67B1?style=for-the-badge&logo=zod&logoColor=white)
 ![Resend](https://img.shields.io/badge/Resend-000000?style=for-the-badge&logo=resend&logoColor=white)
 
-## Core Features
+## ✨ Core Features
 
 - User registration and authentication.
 - Email verification and Google OAuth.
@@ -32,7 +32,7 @@ Workloria is a job board platform where job seekers can explore job opportunitie
 - Prevention of duplicate applications through database constraints.
 - Responsive and minimal user interface.
 
-### Database Models
+## 🗄️ Database Models
 
 | Model       | Purpose                                                                   |
 |-------------|---------------------------------------------------------------------------|
@@ -42,7 +42,7 @@ Workloria is a job board platform where job seekers can explore job opportunitie
 | Account     | Stores linked authentication provider accounts.                          |
 | Session     | Manages authenticated user sessions.                                      |
 
-## Key Database Relationships
+## 🔗 Key Database Relationships
 
 - **User → Job:** One-to-many relationship. An employer can publish multiple job listings.
 - **User → Application:** One-to-many relationship. A job seeker can submit multiple applications.
@@ -58,8 +58,7 @@ Additional database design considerations include:
 - Enums for employment type, workplace type, experience level, account type and application status.
 - Appropriate cascading delete behaviour.
 
-## Authentication & Authorization
-
+## 🔐 Authentication & Authorization
 Better Auth handles authentication, including email/password registration, email verification, and Google OAuth.
 
 Authorization is implemented through role-based access control:
@@ -72,7 +71,7 @@ Admin privileges are assigned privately rather than through public registration.
 
 Protected routes and server-side checks ensure users can only access functionality permitted by their roles.
 
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
@@ -86,7 +85,7 @@ Protected routes and server-side checks ensure users can only access functionali
 
 1. Clone the repository:
 ```
-git clone <your-repository-url>
+git clone https://github.com/sammysplendor/Workloria.git
 ```
 
 3. Navigate into the project:
