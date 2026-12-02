@@ -32,6 +32,13 @@ export const createJob = async (data: {
       };
     }
 
+    if (session.user.role !== "employer") {
+      return {
+        success: false,
+        error: "Only employers are allowed to post jobs.",
+      };
+    }
+
     const job = await prisma.job.create({
       data: {
         title: data.title,
