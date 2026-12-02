@@ -17,7 +17,7 @@ const CTA = () => {
         </p>
       </div>
 
-      <div className="flex justify-center items-center">
+      <div className="flex justify-center items-center w-full">
         <Button
           className="bg-blue-600 hover:bg-blue-800 w-full sm:w-3xl"
           onClick={() => router.push("/jobs/post")}

@@ -111,7 +111,7 @@ const SignUpForm = () => {
 
   return (
     <>
-      <Card className="w-full sm:max-w-md shadow-md bg-gray-100">
+      <Card className="w-full sm:max-w-md shadow-md bg-gray-100 mx-6 py-6">
         <CardHeader className="text-center">
           <CardTitle className="font-bold">Create your account</CardTitle>
           <CardDescription>

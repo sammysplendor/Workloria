@@ -59,8 +59,6 @@ const PostJobForm = () => {
     try {
       const result = await createJob(data);
 
-      console.log("SERVER ACTION RESPONSE:", result);
-
       if (!result.success) {
         toast.error(result.error);
         return;
