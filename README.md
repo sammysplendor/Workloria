@@ -1,7 +1,7 @@
 
 # Workloria
 
-## A role-based job board application built to demonstrate relational database modelling, database architecture, authentication, and authorization.
+### A role-based job board application built to demonstrate relational database modelling, database architecture, authentication, and authorization.
 
 Workloria is a job board platform where job seekers can explore job opportunities and submit applications, while employers can publish job listings. The project was developed primarily as a practical exercise in designing relational databases, managing data relationships, and implementing secure, role-based access control.
 
